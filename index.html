@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#193B3A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BARBER OS" />
+  <title>BARBER OS</title>
+  <style>
+    :root {
+      --petrol: #193B3A;
+      --sage: #E1ECE6;
+      --green-sec: #477D63;
+      --ivory: #EEF2F0;
+      --gold: #A68B56;
+      --card-bg: #FFFFFF;
+      --text-main: #193B3A;
+      --text-muted: #526E6C;
+      --border-subtle: #D5E2DC;
+      --danger: #B83A3A;
+      --shadow-sm: 0 2px 8px rgba(25, 59, 58, 0.05);
+      --shadow-md: 0 8px 24px rgba(25, 59, 58, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 12px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--ivory);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--ivory);
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: rgba(238, 242, 240, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: calc(var(--safe-top) + 8px) 18px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-tag {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--green-sec);
+    }
+
+    .app-header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--petrol);
+      letter-spacing: -0.02em;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--sage);
+      color: var(--petrol);
+    }
+
+    .status-offline {
+      background-color: #F4ECE0;
+      color: var(--gold);
+    }
+
+    .app-main {
+      flex: 1;
+      padding: 16px 16px calc(88px + var(--safe-bottom));
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(25, 59, 58, 0.05);
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--petrol);
+      margin-bottom: 2px;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .label-xs {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .text-gold { color: var(--gold) !important; }
+    .text-muted-sm { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .mt-16 { margin-top: 16px; }
+    .hidden { display: none !important; }
+
+    .period-banner {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .period-text {
+      font-size: 14px;
+      color: var(--petrol);
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-pending {
+      background-color: var(--sage);
+      color: var(--green-sec);
+    }
+
+    .badge-paid {
+      background-color: #F4EFE4;
+      color: var(--gold);
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, var(--petrol) 0%, #224D4B 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--sage);
+    }
+
+    .hero-formula {
+      font-size: 11px;
+      color: rgba(225, 236, 230, 0.8);
+    }
+
+    .hero-amount {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 10px 0 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-breakdown {
+      background-color: rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-subitem span {
+      display: block;
+      font-size: 11px;
+      color: var(--sage);
+    }
+
+    .hero-subitem strong {
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-divider {
+      width: 1px;
+      height: 28px;
+      background-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .metric-card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--petrol);
+      margin: 4px 0 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .quick-cta-card {
+      background-color: var(--sage);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quick-cta-info strong {
+      display: block;
+      font-size: 14px;
+      color: var(--petrol);
+    }
+
+    .quick-cta-info span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 44px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--petrol);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background-color: var(--green-sec);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--petrol);
+      border: 1.5px solid var(--petrol);
+    }
+
+    .btn-block { width: 100%; }
+    .btn-lg { min-height: 50px; font-size: 16px; }
+
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .preset-btn {
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preset-btn.selected, .preset-btn:active {
+      border-color: var(--petrol);
+      background-color: var(--sage);
+    }
+
+    .preset-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--petrol);
+    }
+
+    .preset-price {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--green-sec);
+      margin-top: 4px;
+    }
+
+    .preset-comm {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--petrol);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-subtle);
+      background-color: var(--ivory);
+      color: var(--petrol);
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--petrol);
+      background-color: #FFFFFF;
+    }
+
+    .segmented-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: var(--ivory);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background-color: var(--card-bg);
+      color: var(--petrol);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .live-preview {
+      background-color: var(--sage);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .preview-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .preview-item strong {
+      font-size: 15px;
+      color: var(--petrol);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-item.highlight strong {
+      color: var(--green-sec);
+      font-size: 16px;
+    }
+
+    .inactive-day-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .alert-box {
+      background-color: #F4EFE4;
+      border-left: 4px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--petrol);
+      margin-bottom: 14px;
+    }
+
+    .day-card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-lg);
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .day-card-header {
+      background-color: var(--sage);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .day-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--petrol);
+      text-transform: capitalize;
+    }
+
+    .service-row {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--ivory);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .srv-main-info strong {
+      display: block;
+      font-size: 15px;
+      color: var(--petrol);
+    }
+
+    .srv-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .srv-amounts {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .srv-price-tag {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .srv-comm-tag {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green-sec);
+    }
+
+    .srv-tip-tag {
+      display: inline-block;
+      font-size: 11px;
+      background-color: #F4EFE4;
+      color: var(--gold);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .btn-delete-srv {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 18px;
+      padding: 8px;
+      cursor: pointer;
+      opacity: 0.75;
+    }
+
+    .day-footer-summary {
+      background-color: #F8FAF9;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .day-footer-summary div span {
+      color: var(--text-muted);
+    }
+
+    .day-footer-summary div strong {
+      color: var(--petrol);
+      margin-left: 4px;
+    }
+
+    .weekly-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .summary-rows {
+      border-top: 1px solid var(--ivory);
+    }
+
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--ivory);
+      font-size: 14px;
+    }
+
+    .sum-row.sum-total {
+      border-bottom: none;
+      padding-top: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--green-sec);
+    }
+
+    .payment-split-box {
+      background-color: var(--ivory);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .split-col strong {
+      font-size: 15px;
+      color: var(--petrol);
+    }
+
+    .weekly-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--ivory);
+      font-size: 13px;
+    }
+
+    .breakdown-row:last-child { border-bottom: none; }
+
+    .history-card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      border-left: 4px solid var(--gold);
+      cursor: pointer;
+    }
+
+    .history-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .settings-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-list {
+      list-style: none;
+    }
+
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--ivory);
+      font-size: 14px;
+    }
+
+    .info-list li:last-child { border-bottom: none; }
+
+    .test-results {
+      margin-top: 12px;
+      background-color: var(--ivory);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 540px;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 6px 4px calc(6px + var(--safe-bottom));
+      z-index: 30;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-item.active {
+      color: var(--petrol);
+    }
+
+    .nav-item.active svg {
+      stroke: var(--green-sec);
+      stroke-width: 2.4;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(25, 59, 58, 0.45);
+    }
+
+    .modal-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      max-height: 85vh;
+      background-color: var(--ivory);
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px calc(20px + var(--safe-bottom));
+      overflow-y: auto;
+      z-index: 51;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .btn-icon {
+      background-color: var(--card-bg);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 16px;
+      color: var(--petrol);
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 58px);
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--petrol);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background-color: var(--card-bg);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-left">
+        <span class="brand-tag">BARBER OS</span>
+        <h1 id="header-title">Inicio</h1>
+      </div>
+      <div class="header-right">
+        <span id="offline-indicator" class="status-pill status-online">● En línea</span>
+      </div>
+    </header>
+
+    <main class="app-main" id="app-main">
+      <section id="view-home" class="view active">
+        <div class="period-banner">
+          <div>
+            <span class="label-xs">PERIODO SEMANAL (LUN - DOM)</span>
+            <strong id="home-week-range" class="period-text">—</strong>
+          </div>
+          <span id="home-week-status" class="badge badge-pending">PENDIENTE</span>
+        </div>
+
+        <article class="hero-card">
+          <div class="hero-top">
+            <span class="hero-label">MI GANANCIA PERSONAL SEMANAL</span>
+            <span class="hero-formula">40% Comisión + 100% Propinas</span>
+          </div>
+          <div id="home-personal-total" class="hero-amount">$0.00</div>
+          <div class="hero-breakdown">
+            <div class="hero-subitem">
+              <span>Mi Comisión (40%)</span>
+              <strong id="home-commission">$0.00</strong>
+            </div>
+            <div class="hero-divider"></div>
+            <div class="hero-subitem">
+              <span>Propinas (100%)</span>
+              <strong id="home-tips">$0.00</strong>
+            </div>
+          </div>
+        </article>
+
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <span class="metric-label">Facturación Total</span>
+            <strong id="home-gross" class="metric-value">$0.00</strong>
+            <span class="metric-hint">100% bruto generado</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Establecimiento (60%)</span>
+            <strong id="home-shop" class="metric-value text-gold">$0.00</strong>
+            <span class="metric-hint">Liquidación al local</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Servicios Realizados</span>
+            <strong id="home-count" class="metric-value">0</strong>
+            <span class="metric-hint">Cortes y arreglos</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Promedio por Servicio</span>
+            <strong id="home-avg" class="metric-value">$0.00</strong>
+            <span class="metric-hint">Ganancia personal media</span>
+          </article>
+        </div>
+
+        <div class="quick-cta-card">
+          <div class="quick-cta-info">
+            <strong>¿Terminaste un cliente?</strong>
+            <span>Registra el servicio en menos de 3 segundos.</span>
+          </div>
+          <button type="button" class="btn btn-primary" data-nav="register">+ Registrar</button>
+        </div>
+      </section>
+
+      <section id="view-register" class="view">
+        <div id="closed-week-warning" class="alert-box hidden">
+          <strong>Semana cerrada:</strong> Este periodo ya fue marcado como cobrado.
+        </div>
+
+        <div class="section-block">
+          <h2 class="section-title">Servicios Rápidos</h2>
+          <p class="section-subtitle">Toca un servicio para cargarlo automáticamente</p>
+          <div class="presets-grid">
+            <button type="button" class="preset-btn" data-name="Corte" data-price="10.00">
+              <span class="preset-name">Corte</span>
+              <span class="preset-price">$10.00</span>
+              <span class="preset-comm">Ganas $4.00</span>
+            </button>
+            <button type="button" class="preset-btn" data-name="Corte y barba" data-price="17.00">
+              <span class="preset-name">Corte y barba</span>
+              <span class="preset-price">$17.00</span>
+              <span class="preset-comm">Ganas $6.80</span>
+            </button>
+            <button type="button" class="preset-btn" data-name="Corte y cejas" data-price="12.00">
+              <span class="preset-name">Corte y cejas</span>
+              <span class="preset-price">$12.00</span>
+              <span class="preset-comm">Ganas $4.80</span>
+            </button>
+            <button type="button" class="preset-btn" data-name="Cejas" data-price="2.00">
+              <span class="preset-name">Cejas</span>
+              <span class="preset-price">$2.00</span>
+              <span class="preset-comm">Ganas $0.80</span>
+            </button>
+            <button type="button" class="preset-btn" data-name="Barba" data-price="10.00">
+              <span class="preset-name">Barba</span>
+              <span class="preset-price">$10.00</span>
+              <span class="preset-comm">Ganas $4.00</span>
+            </button>
+          </div>
+        </div>
+
+        <form id="service-form" class="card form-card" novalidate>
+          <h2 class="section-title">Detalle del Servicio</h2>
+          <div class="form-group">
+            <label for="srv-name">Nombre del servicio</label>
+            <input type="text" id="srv-name" placeholder="Ej. Corte, Diseño, Tinte..." required maxlength="60" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="srv-price">Precio ($)</label>
+              <input type="number" id="srv-price" step="0.01" min="0.01" placeholder="0.00" inputmode="decimal" required />
+            </div>
+            <div class="form-group">
+              <label for="srv-date">Fecha</label>
+              <input type="date" id="srv-date" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Método de pago del servicio</label>
+            <div class="segmented-control" id="srv-payment-group">
+              <button type="button" class="seg-btn active" data-value="Efectivo">Efectivo</button>
+              <button type="button" class="seg-btn" data-value="Transferencia">Transferencia</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="srv-tip">Propina opcional ($)</label>
+              <input type="number" id="srv-tip" step="0.01" min="0" placeholder="0.00" inputmode="decimal" />
+            </div>
+            <div class="form-group">
+              <label>Método de propina</label>
+              <div class="segmented-control" id="tip-payment-group">
+                <button type="button" class="seg-btn active" data-value="Efectivo">Efectivo</button>
+                <button type="button" class="seg-btn" data-value="Transferencia">Transf.</button>
+              </div>
+            </div>
+          </div>
+          <div class="live-preview">
+            <div class="preview-item"><span>Tu 40%</span><strong id="prev-comm">$0.00</strong></div>
+            <div class="preview-item"><span>Local 60%</span><strong id="prev-shop">$0.00</strong></div>
+            <div class="preview-item highlight"><span>Total para ti</span><strong id="prev-personal">$0.00</strong></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Guardar Servicio</button>
+        </form>
+
+        <div class="card inactive-day-card">
+          <div>
+            <strong>¿Día libre o sin clientes?</strong>
+            <p class="text-muted-sm">Registra expresamente una fecha como día sin actividad.</p>
+          </div>
+          <div class="inactive-day-controls">
+            <input type="date" id="inactive-date" aria-label="Fecha sin actividad" />
+            <button type="button" id="btn-mark-inactive" class="btn btn-outline">Marcar sin actividad</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-daily" class="view">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Registro Diario</h2>
+            <p class="section-subtitle" id="daily-week-subtitle">Semana actual</p>
+          </div>
+        </div>
+        <div id="daily-list-container"></div>
+      </section>
+
+      <section id="view-weekly" class="view">
+        <div class="card weekly-summary-card">
+          <div class="weekly-header">
+            <div>
+              <span class="label-xs">CIERRE Y LIQUIDACIÓN</span>
+              <h2 id="weekly-period-title" class="section-title">—</h2>
+            </div>
+            <span id="weekly-status-badge" class="badge badge-pending">PENDIENTE</span>
+          </div>
+          <div class="summary-rows">
+            <div class="sum-row"><span>Servicios realizados</span><strong id="wk-count">0</strong></div>
+            <div class="sum-row"><span>Facturación bruta (100%)</span><strong id="wk-gross">$0.00</strong></div>
+            <div class="sum-row"><span>Establecimiento (60%)</span><strong id="wk-shop" class="text-gold">$0.00</strong></div>
+            <div class="sum-row"><span>Tu comisión (40%)</span><strong id="wk-comm">$0.00</strong></div>
+            <div class="sum-row"><span>Propinas acumuladas (100%)</span><strong id="wk-tips">$0.00</strong></div>
+            <div class="sum-row sum-total"><span>GANANCIA PERSONAL TOTAL</span><strong id="wk-personal">$0.00</strong></div>
+          </div>
+          <div class="payment-split-box">
+            <div class="split-col"><span class="label-xs">COBRADO EN EFECTIVO</span><strong id="wk-cash">$0.00</strong></div>
+            <div class="split-col"><span class="label-xs">COBRADO EN TRANSFERENCIA</span><strong id="wk-transfer">$0.00</strong></div>
+          </div>
+          <div class="weekly-actions">
+            <button type="button" id="btn-close-week" class="btn btn-primary btn-block">Marcar Semana como COBRADA</button>
+            <button type="button" id="btn-copy-weekly" class="btn btn-outline btn-block">Copiar Reporte para WhatsApp</button>
+          </div>
+        </div>
+        <h3 class="section-title mt-16">Desglose por Día</h3>
+        <div id="weekly-daily-breakdown" class="card breakdown-card"></div>
+      </section>
+
+      <section id="view-history" class="view">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Historial de Semanas Cobradas</h2>
+            <p class="section-subtitle">Registros cerrados e inmutables</p>
+          </div>
+        </div>
+        <div id="history-list"></div>
+      </section>
+
+      <section id="view-settings" class="view">
+        <div class="card">
+          <h2 class="section-title">Respaldo y Seguridad de Datos</h2>
+          <p class="section-subtitle">Exporta una copia JSON periódicamente para proteger tu historial.</p>
+          <div class="settings-actions">
+            <button type="button" id="btn-export-json" class="btn btn-primary btn-block">Exportar Respaldo (JSON)</button>
+            <label class="btn btn-outline btn-block">
+              Importar Respaldo (JSON)
+              <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+            </label>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="section-title">Auditoría y Pruebas Matemáticas</h2>
+          <button type="button" id="btn-run-tests" class="btn btn-secondary btn-block">Ejecutar Verificación de Cálculos</button>
+          <div id="test-results-box" class="test-results hidden"></div>
+        </div>
+        <div class="card">
+          <h2 class="section-title">Estado del Sistema</h2>
+          <ul class="info-list">
+            <li><span>Comisión Barbero:</span> <strong>40% exacto</strong></li>
+            <li><span>Establecimiento:</span> <strong>60% exacto</strong></li>
+            <li><span>Propinas:</span> <strong>100% Barbero</strong></li>
+            <li><span>Ciclo Semanal:</span> <strong>Lunes a Domingo</strong></li>
+            <li><span>Base de Datos:</span> <strong id="db-status-label">IndexedDB Activa</strong></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-item active" data-nav="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="register">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        <span>Registrar</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="daily">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <span>Diario</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="weekly">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Semana</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+        <span>Historial</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Ajustes</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="history-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-close-backdrop"></div>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="label-xs">DETALLE DE SEMANA COBRADA</span>
+          <h3 id="modal-week-title">—</h3>
+        </div>
+        <button type="button" id="modal-close-btn" class="btn-icon" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="modal-week-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const BarberDB = (() => {
+        const DB_NAME = 'BarberOS_iOS_CodePen_DB';
+        const DB_VERSION = 1;
+        const STORAGE_KEY = 'BarberOS_Persistent_Store_v1';
+        const DELETED_KEY = 'BarberOS_Deleted_Ids_v1';
+
+        let dbInstance = null;
+        let dbReadyPromise = null;
+        let memoryStore = { services: [], weeks: [], deletedIds: [] };
+
+        function normalizeService(srv) {
+          if (!srv || typeof srv.id !== 'string' || typeof srv.weekKey !== 'string' || typeof srv.date !== 'string') {
+            return null;
+          }
+          if (srv.type !== 'service' && srv.type !== 'inactive_day') {
+            return null;
+          }
+          return {
+            id: srv.id,
+            type: srv.type,
+            name: String(srv.name || (srv.type === 'inactive_day' ? 'Día sin actividad' : 'Servicio')),
+            priceCents: Math.max(0, Math.round(Number(srv.priceCents) || 0)),
+            commissionCents: Math.max(0, Math.round(Number(srv.commissionCents) || 0)),
+            shopCents: Math.max(0, Math.round(Number(srv.shopCents) || 0)),
+            tipCents: Math.max(0, Math.round(Number(srv.tipCents) || 0)),
+            paymentMethod: srv.paymentMethod === 'Transferencia' ? 'Transferencia' : (srv.type === 'inactive_day' ? null : 'Efectivo'),
+            tipPaymentMethod: srv.tipPaymentMethod === 'Transferencia' ? 'Transferencia' : (srv.tipPaymentMethod === 'Efectivo' ? 'Efectivo' : null),
+            date: srv.date,
+            time: String(srv.time || '00:00'),
+            weekKey: srv.weekKey,
+            createdAt: Number(srv.createdAt) || 0
+          };
+        }
+
+        function normalizeWeek(wk) {
+          if (!wk || typeof wk.weekKey !== 'string') return null;
+          const status = wk.status === 'paid' ? 'paid' : 'pending';
+          return {
+            weekKey: wk.weekKey,
+            status,
+            closedAt: wk.closedAt || null,
+            snapshot: wk.snapshot && typeof wk.snapshot === 'object' ? {
+              serviceCount: Math.max(0, Math.round(Number(wk.snapshot.serviceCount) || 0)),
+              grossCents: Math.max(0, Math.round(Number(wk.snapshot.grossCents) || 0)),
+              commissionCents: Math.max(0, Math.round(Number(wk.snapshot.commissionCents) || 0)),
+              shopCents: Math.max(0, Math.round(Number(wk.snapshot.shopCents) || 0)),
+              tipCents: Math.max(0, Math.round(Number(wk.snapshot.tipCents) || 0)),
+              personalTotalCents: Math.max(0, Math.round(Number(wk.snapshot.personalTotalCents) || 0)),
+              cashCents: Math.max(0, Math.round(Number(wk.snapshot.cashCents) || 0)),
+              transferCents: Math.max(0, Math.round(Number(wk.snapshot.transferCents) || 0))
+            } : null
+          };
+        }
+
+        function readLocalStore() {
+          let services = [...memoryStore.services];
+          let weeks = [...memoryStore.weeks];
+          let deletedIds = [...memoryStore.deletedIds];
+
+          try {
+            const raw = window.localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (Array.isArray(parsed.services)) {
+                services = services.concat(parsed.services);
+              }
+              if (Array.isArray(parsed.weeks)) {
+                weeks = weeks.concat(parsed.weeks);
+              }
+            }
+          } catch {
+            // Continuar con memoria
+          }
+
+          try {
+            const delRaw = window.localStorage.getItem(DELETED_KEY);
+            if (delRaw) {
+              const delParsed = JSON.parse(delRaw);
+              if (Array.isArray(delParsed)) {
+                deletedIds = deletedIds.concat(delParsed);
+              }
+            }
+          } catch {
+            // Continuar con memoria
+          }
+
+          const deletedSet = new Set(deletedIds.filter((id) => typeof id === 'string'));
+          const srvMap = new Map();
+          for (const rawSrv of services) {
+            const norm = normalizeService(rawSrv);
+            if (norm && !deletedSet.has(norm.id)) {
+              srvMap.set(norm.id, norm);
+            }
+          }
+
+          const wkMap = new Map();
+          for (const rawWk of weeks) {
+            const norm = normalizeWeek(rawWk);
+            if (!norm) continue;
+            const prev = wkMap.get(norm.weekKey);
+            if (!prev || (prev.status !== 'paid' && norm.status === 'paid')) {
+              wkMap.set(norm.weekKey, norm);
+            }
+          }
+
+          const clean = {
+            services: Array.from(srvMap.values()),
+            weeks: Array.from(wkMap.values()),
+            deletedIds: Array.from(deletedSet)
+          };
+          memoryStore = clean;
+          return clean;
+        }
+
+        function writeLocalStore(data) {
+          const clean = {
+            services: Array.isArray(data.services) ? data.services.map(normalizeService).filter(Boolean) : [],
+            weeks: Array.isArray(data.weeks) ? data.weeks.map(normalizeWeek).filter(Boolean) : [],
+            deletedIds: Array.isArray(data.deletedIds) ? Array.from(new Set(data.deletedIds.filter((x) => typeof x === 'string'))) : []
+          };
+          memoryStore = clean;
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              services: clean.services,
+              weeks: clean.weeks
+            }));
+          } catch {
+            // Ignorar cuota o bloqueo de Safari privado
+          }
+          try {
+            window.localStorage.setItem(DELETED_KEY, JSON.stringify(clean.deletedIds));
+          } catch {
+            // Ignorar cuota o bloqueo de Safari privado
+          }
+        }
+
+        function open() {
+          if (dbInstance) return Promise.resolve(dbInstance);
+          if (dbReadyPromise) return dbReadyPromise;
+          if (typeof indexedDB === 'undefined') {
+            return Promise.reject(new Error('IndexedDB no disponible'));
+          }
+
+          dbReadyPromise = new Promise((resolve, reject) => {
+            let request;
+            try {
+              request = indexedDB.open(DB_NAME, DB_VERSION);
+            } catch (err) {
+              dbReadyPromise = null;
+              reject(err);
+              return;
+            }
+
+            request.onupgradeneeded = (event) => {
+              const db = event.target.result;
+              if (!db.objectStoreNames.contains('services')) {
+                const srvStore = db.createObjectStore('services', { keyPath: 'id' });
+                srvStore.createIndex('weekKey', 'weekKey', { unique: false });
+                srvStore.createIndex('date', 'date', { unique: false });
+              }
+              if (!db.objectStoreNames.contains('weeks')) {
+                db.createObjectStore('weeks', { keyPath: 'weekKey' });
+              }
+            };
+
+            request.onsuccess = (event) => {
+              dbInstance = event.target.result;
+              dbInstance.onversionchange = () => {
+                dbInstance.close();
+                dbInstance = null;
+                dbReadyPromise = null;
+              };
+              resolve(dbInstance);
+            };
+
+            request.onerror = (event) => {
+              dbReadyPromise = null;
+              reject(new Error('Error abriendo IndexedDB: ' + (event.target.error ? event.target.error.message : 'desconocido')));
+            };
+
+            request.onblocked = () => {
+              dbReadyPromise = null;
+              reject(new Error('IndexedDB bloqueada'));
+            };
+          });
+
+          return dbReadyPromise;
+        }
+
+        async function tx(storeName, mode, operation) {
+          const db = await open();
+          return new Promise((resolve, reject) => {
+            let transaction;
+            try {
+              transaction = db.transaction(storeName, mode);
+            } catch (err) {
+              reject(err);
+              return;
+            }
+            const store = transaction.objectStore(storeName);
+            let req;
+            try {
+              req = operation(store);
+            } catch (err) {
+              reject(err);
+              return;
+            }
+
+            transaction.oncomplete = () => resolve(req ? req.result : true);
+            transaction.onerror = () => reject(transaction.error || new Error('Error en transacción IndexedDB'));
+            transaction.onabort = () => reject(transaction.error || new Error('Transacción abortada en IndexedDB'));
+          });
+        }
+
+        async function writeAllToIDB(services, weeks, deletedIds) {
+          const db = await open();
+          const deletedSet = new Set(deletedIds || []);
+          const cleanServices = (services || []).map(normalizeService).filter((s) => s && !deletedSet.has(s.id));
+          const cleanWeeks = (weeks || []).map(normalizeWeek).filter(Boolean);
+
+          return new Promise((resolve, reject) => {
+            const transaction = db.transaction(['services', 'weeks'], 'readwrite');
+            const srvStore = transaction.objectStore('services');
+            const wkStore = transaction.objectStore('weeks');
+
+            cleanServices.forEach((srv) => srvStore.put(srv));
+            cleanWeeks.forEach((wk) => wkStore.put(wk));
+
+            transaction.oncomplete = () => resolve(true);
+            transaction.onerror = () => reject(transaction.error || new Error('Error escribiendo en IndexedDB'));
+            transaction.onabort = () => reject(transaction.error || new Error('Transacción abortada'));
+          });
+        }
+
+        async function reconcileAndRecover() {
+          const local = readLocalStore();
+          try {
+            const [idbServicesRaw, idbWeeksRaw] = await Promise.all([
+              tx('services', 'readonly', (s) => s.getAll()),
+              tx('weeks', 'readonly', (s) => s.getAll())
+            ]);
+
+            const deletedSet = new Set(local.deletedIds);
+            const srvMap = new Map();
+
+            for (const s of (idbServicesRaw || [])) {
+              const norm = normalizeService(s);
+              if (norm && !deletedSet.has(norm.id)) {
+                srvMap.set(norm.id, norm);
+              }
+            }
+            for (const s of local.services) {
+              const norm = normalizeService(s);
+              if (norm && !deletedSet.has(norm.id)) {
+                srvMap.set(norm.id, norm);
+              }
+            }
+
+            const wkMap = new Map();
+            for (const w of (idbWeeksRaw || [])) {
+              const norm = normalizeWeek(w);
+              if (norm) wkMap.set(norm.weekKey, norm);
+            }
+            for (const w of local.weeks) {
+              const norm = normalizeWeek(w);
+              if (norm) {
+                const prev = wkMap.get(norm.weekKey);
+                if (!prev || (prev.status !== 'paid' && norm.status === 'paid')) {
+                  wkMap.set(norm.weekKey, norm);
+                }
+              }
+            }
+
+            const mergedServices = Array.from(srvMap.values());
+            const mergedWeeks = Array.from(wkMap.values());
+
+            writeLocalStore({
+              services: mergedServices,
+              weeks: mergedWeeks,
+              deletedIds: Array.from(deletedSet)
+            });
+
+            await writeAllToIDB(mergedServices, mergedWeeks, Array.from(deletedSet));
+            return 'IndexedDB Activa';
+          } catch {
+            return 'Almacenamiento Local (Respaldo)';
+          }
+        }
+
+        return {
+          async initCheck() {
+            return reconcileAndRecover();
+          },
+
+          async addService(record) {
+            const norm = normalizeService(record);
+            if (!norm) throw new Error('Registro de servicio inválido.');
+
+            const local = readLocalStore();
+            const deletedIds = local.deletedIds.filter((id) => id !== norm.id);
+            const srvMap = new Map(local.services.map((s) => [s.id, s]));
+            srvMap.set(norm.id, norm);
+
+            const nextServices = Array.from(srvMap.values());
+            writeLocalStore({
+              services: nextServices,
+              weeks: local.weeks,
+              deletedIds
+            });
+
+            try {
+              await tx('services', 'readwrite', (store) => store.put(norm));
+            } catch {
+              // Ya guardado en localStore y memoria
+            }
+            return true;
+          },
+
+          async deleteService(id) {
+            if (!id) return false;
+            const local = readLocalStore();
+            const deletedIds = Array.from(new Set([...local.deletedIds, String(id)]));
+            const nextServices = local.services.filter((s) => s.id !== id);
+
+            writeLocalStore({
+              services: nextServices,
+              weeks: local.weeks,
+              deletedIds
+            });
+
+            try {
+              await tx('services', 'readwrite', (store) => store.delete(id));
+            } catch {
+              // Ya eliminado en localStore y memoria
+            }
+            return true;
+          },
+
+          async getServicesByWeek(weekKey) {
+            const all = await this.getAllServices();
+            return all.filter((item) => item.weekKey === weekKey);
+          },
+
+          async getAllServices() {
+            const local = readLocalStore();
+            const deletedSet = new Set(local.deletedIds);
+            try {
+              const idbRows = await tx('services', 'readonly', (store) => store.getAll());
+              const map = new Map();
+              for (const row of (idbRows || [])) {
+                const norm = normalizeService(row);
+                if (norm && !deletedSet.has(norm.id)) map.set(norm.id, norm);
+              }
+              for (const row of local.services) {
+                const norm = normalizeService(row);
+                if (norm && !deletedSet.has(norm.id)) map.set(norm.id, norm);
+              }
+              const merged = Array.from(map.values());
+              writeLocalStore({ services: merged, weeks: local.weeks, deletedIds: Array.from(deletedSet) });
+              return merged;
+            } catch {
+              return local.services.filter((s) => !deletedSet.has(s.id));
+            }
+          },
+
+          async getWeekMeta(weekKey) {
+            const weeks = await this.getAllWeeks();
+            return weeks.find((w) => w.weekKey === weekKey) || null;
+          },
+
+          async saveWeekMeta(weekObj) {
+            const norm = normalizeWeek(weekObj);
+            if (!norm) throw new Error('Datos de semana inválidos.');
+
+            const local = readLocalStore();
+            const wkMap = new Map(local.weeks.map((w) => [w.weekKey, w]));
+            wkMap.set(norm.weekKey, norm);
+            const nextWeeks = Array.from(wkMap.values());
+
+            writeLocalStore({
+              services: local.services,
+              weeks: nextWeeks,
+              deletedIds: local.deletedIds
+            });
+
+            try {
+              await tx('weeks', 'readwrite', (store) => store.put(norm));
+            } catch {
+              // Ya guardado en localStore y memoria
+            }
+            return true;
+          },
+
+          async getAllWeeks() {
+            const local = readLocalStore();
+            try {
+              const idbRows = await tx('weeks', 'readonly', (store) => store.getAll());
+              const map = new Map();
+              for (const row of (idbRows || [])) {
+                const norm = normalizeWeek(row);
+                if (norm) map.set(norm.weekKey, norm);
+              }
+              for (const row of local.weeks) {
+                const norm = normalizeWeek(row);
+                if (norm) {
+                  const prev = map.get(norm.weekKey);
+                  if (!prev || (prev.status !== 'paid' && norm.status === 'paid')) {
+                    map.set(norm.weekKey, norm);
+                  }
+                }
+              }
+              const merged = Array.from(map.values());
+              writeLocalStore({ services: local.services, weeks: merged, deletedIds: local.deletedIds });
+              return merged;
+            } catch {
+              return local.weeks;
+            }
+          },
+
+          async exportAllData() {
+            const [services, weeks] = await Promise.all([
+              this.getAllServices(),
+              this.getAllWeeks()
+            ]);
+            return {
+              app: 'BARBER_OS',
+              version: 1,
+              exportedAt: new Date().toISOString(),
+              services,
+              weeks
+            };
+          },
+
+          async importBackupData(payload) {
+            if (!payload || payload.app !== 'BARBER_OS' || !Array.isArray(payload.services) || !Array.isArray(payload.weeks)) {
+              throw new Error('El archivo no corresponde a un respaldo válido de BARBER OS.');
+            }
+
+            const local = readLocalStore();
+            const deletedSet = new Set(local.deletedIds);
+            const srvMap = new Map(local.services.map((s) => [s.id, s]));
+
+            for (const srv of payload.services) {
+              const norm = normalizeService(srv);
+              if (norm) {
+                deletedSet.delete(norm.id);
+                srvMap.set(norm.id, norm);
+              }
+            }
+
+            const wkMap = new Map(local.weeks.map((w) => [w.weekKey, w]));
+            for (const wk of payload.weeks) {
+              const norm = normalizeWeek(wk);
+              if (norm) {
+                wkMap.set(norm.weekKey, norm);
+              }
+            }
+
+            const mergedServices = Array.from(srvMap.values());
+            const mergedWeeks = Array.from(wkMap.values());
+
+            writeLocalStore({
+              services: mergedServices,
+              weeks: mergedWeeks,
+              deletedIds: Array.from(deletedSet)
+            });
+
+            try {
+              await writeAllToIDB(mergedServices, mergedWeeks, Array.from(deletedSet));
+            } catch {
+              // Ya guardado en localStore y memoria
+            }
+            return true;
+          }
+        };
+      })();
+
+      const FinanceEngine = {
+        toCents(amount) {
+          const num = typeof amount === 'string' ? parseFloat(amount.replace(',', '.')) : Number(amount);
+          if (!Number.isFinite(num) || num < 0) return 0;
+          return Math.round(num * 100);
+        },
+
+        formatUSD(cents) {
+          const safeCents = Math.round(Number(cents) || 0);
+          return '$' + (safeCents / 100).toFixed(2);
+        },
+
+        calculateServiceBreakdown(priceCents, tipCents = 0) {
+          const safePrice = Math.max(0, Math.round(priceCents));
+          const safeTip = Math.max(0, Math.round(tipCents));
+          const commissionCents = Math.round(safePrice * 0.40);
+          const shopCents = safePrice - commissionCents;
+          const personalTotalCents = commissionCents + safeTip;
+
+          return {
+            priceCents: safePrice,
+            commissionCents,
+            shopCents,
+            tipCents: safeTip,
+            personalTotalCents
+          };
+        },
+
+        aggregateRecords(records) {
+          let serviceCount = 0;
+          let grossCents = 0;
+          let commissionCents = 0;
+          let shopCents = 0;
+          let tipCents = 0;
+          let cashCents = 0;
+          let transferCents = 0;
+
+          for (const r of records) {
+            if (!r || r.type === 'inactive_day') continue;
+
+            serviceCount += 1;
+            grossCents += Number(r.priceCents) || 0;
+            commissionCents += Number(r.commissionCents) || 0;
+            shopCents += Number(r.shopCents) || 0;
+            tipCents += Number(r.tipCents) || 0;
+
+            if (r.paymentMethod === 'Efectivo') {
+              cashCents += Number(r.priceCents) || 0;
+            } else {
+              transferCents += Number(r.priceCents) || 0;
+            }
+
+            if ((Number(r.tipCents) || 0) > 0) {
+              if (r.tipPaymentMethod === 'Efectivo') {
+                cashCents += Number(r.tipCents) || 0;
+              } else {
+                transferCents += Number(r.tipCents) || 0;
+              }
+            }
+          }
+
+          return {
+            serviceCount,
+            grossCents,
+            commissionCents,
+            shopCents,
+            tipCents,
+            personalTotalCents: commissionCents + tipCents,
+            cashCents,
+            transferCents
+          };
+        }
+      };
+
+      const DateEngine = {
+        todayISO() {
+          const now = new Date();
+          const y = now.getFullYear();
+          const m = String(now.getMonth() + 1).padStart(2, '0');
+          const d = String(now.getDate()).padStart(2, '0');
+          return `${y}-${m}-${d}`;
+        },
+
+        nowTimeHHMM() {
+          const now = new Date();
+          return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        },
+
+        parseLocalDate(isoStr) {
+          const [y, m, d] = String(isoStr).split('-').map(Number);
+          return new Date(y, m - 1, d);
+        },
+
+        formatISO(dateObj) {
+          const y = dateObj.getFullYear();
+          const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+          const d = String(dateObj.getDate()).padStart(2, '0');
+          return `${y}-${m}-${d}`;
+        },
+
+        getWeekKey(isoDateStr) {
+          const date = this.parseLocalDate(isoDateStr);
+          const day = date.getDay();
+          const diffToMonday = day === 0 ? -6 : 1 - day;
+          date.setDate(date.getDate() + diffToMonday);
+          return this.formatISO(date);
+        },
+
+        getWeekEndISO(weekKey) {
+          const monday = this.parseLocalDate(weekKey);
+          monday.setDate(monday.getDate() + 6);
+          return this.formatISO(monday);
+        },
+
+        formatWeekRange(weekKey) {
+          const start = this.parseLocalDate(weekKey);
+          const end = this.parseLocalDate(this.getWeekEndISO(weekKey));
+          const opts = { day: 'numeric', month: 'short' };
+          const sText = start.toLocaleDateString('es-ES', opts);
+          const eText = end.toLocaleDateString('es-ES', { ...opts, year: 'numeric' });
+          return `${sText} – ${eText}`;
+        },
+
+        formatFullDay(isoDateStr) {
+          const d = this.parseLocalDate(isoDateStr);
+          return d.toLocaleDateString('es-ES', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'short'
+          });
+        }
+      };
+
+      const state = {
+        activeView: 'home',
+        currentWeekKey: DateEngine.getWeekKey(DateEngine.todayISO()),
+        services: [],
+        weekMeta: null,
+        selectedPayment: 'Efectivo',
+        selectedTipPayment: 'Efectivo'
+      };
+
+      function generateUniqueId() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
+        }
+        return 'srv-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9);
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function renderHome() {
+        const stats = FinanceEngine.aggregateRecords(state.services);
+        const isPaid = state.weekMeta && state.weekMeta.status === 'paid';
+
+        document.getElementById('home-week-range').textContent = DateEngine.formatWeekRange(state.currentWeekKey);
+
+        const statusBadge = document.getElementById('home-week-status');
+        statusBadge.textContent = isPaid ? 'COBRADA' : 'PENDIENTE';
+        statusBadge.className = `badge ${isPaid ? 'badge-paid' : 'badge-pending'}`;
+
+        document.getElementById('home-personal-total').textContent = FinanceEngine.formatUSD(stats.personalTotalCents);
+        document.getElementById('home-commission').textContent = FinanceEngine.formatUSD(stats.commissionCents);
+        document.getElementById('home-tips').textContent = FinanceEngine.formatUSD(stats.tipCents);
+        document.getElementById('home-gross').textContent = FinanceEngine.formatUSD(stats.grossCents);
+        document.getElementById('home-shop').textContent = FinanceEngine.formatUSD(stats.shopCents);
+        document.getElementById('home-count').textContent = String(stats.serviceCount);
+
+        const avgCents = stats.serviceCount > 0 ? Math.round(stats.personalTotalCents / stats.serviceCount) : 0;
+        document.getElementById('home-avg').textContent = FinanceEngine.formatUSD(avgCents);
+      }
+
+      function renderDailyList() {
+        const container = document.getElementById('daily-list-container');
+        document.getElementById('daily-week-subtitle').textContent = DateEngine.formatWeekRange(state.currentWeekKey);
+
+        if (state.services.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <p><strong>Sin registros esta semana</strong></p>
+              <p class="text-muted-sm">Los servicios que registres aparecerán organizados por día aquí.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const groupedByDate = new Map();
+        for (const item of state.services) {
+          if (!groupedByDate.has(item.date)) {
+            groupedByDate.set(item.date, []);
+          }
+          groupedByDate.get(item.date).push(item);
+        }
+
+        const sortedDates = Array.from(groupedByDate.keys()).sort((a, b) => b.localeCompare(a));
+        const isWeekLocked = state.weekMeta && state.weekMeta.status === 'paid';
+
+        container.innerHTML = sortedDates.map((dateStr) => {
+          const items = groupedByDate.get(dateStr);
+          const dayStats = FinanceEngine.aggregateRecords(items);
+
+          const rowsHtml = items.map((srv) => {
+            if (srv.type === 'inactive_day') {
+              return `
+                <div class="service-row">
+                  <div class="srv-main-info">
+                    <strong>Día sin actividad</strong>
+                    <div class="srv-meta">Registrado manualmente</div>
+                  </div>
+                  ${!isWeekLocked ? `<button type="button" class="btn-delete-srv" data-del-id="${srv.id}" title="Eliminar marca">✕</button>` : ''}
+                </div>
+              `;
+            }
+
+            return `
+              <div class="service-row">
+                <div class="srv-main-info">
+                  <strong>${escapeHTML(srv.name)}</strong>
+                  <div class="srv-meta">${srv.time} · ${srv.paymentMethod}</div>
+                  ${srv.tipCents > 0 ? `<span class="srv-tip-tag">+ Propina ${FinanceEngine.formatUSD(srv.tipCents)} (${srv.tipPaymentMethod || 'Efectivo'})</span>` : ''}
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <div class="srv-amounts">
+                    <span class="srv-price-tag">Total: ${FinanceEngine.formatUSD(srv.priceCents)}</span>
+                    <span class="srv-comm-tag">+${FinanceEngine.formatUSD(srv.commissionCents)}</span>
+                  </div>
+                  ${!isWeekLocked ? `<button type="button" class="btn-delete-srv" data-del-id="${srv.id}" title="Eliminar servicio">✕</button>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <article class="day-card">
+              <div class="day-card-header">
+                <span class="day-card-title">${DateEngine.formatFullDay(dateStr)}</span>
+                <span class="label-xs">${dayStats.serviceCount} serv.</span>
+              </div>
+              ${rowsHtml}
+              <div class="day-footer-summary">
+                <div><span>Facturado:</span><strong>${FinanceEngine.formatUSD(dayStats.grossCents)}</strong></div>
+                <div><span>Comisión 40%:</span><strong>${FinanceEngine.formatUSD(dayStats.commissionCents)}</strong></div>
+                <div><span>Propinas:</span><strong>${FinanceEngine.formatUSD(dayStats.tipCents)}</strong></div>
+                <div><span>Ganancia día:</span><strong style="color:var(--green-sec);">${FinanceEngine.formatUSD(dayStats.personalTotalCents)}</strong></div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-del-id]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-del-id');
+            if (confirm('¿Eliminar este registro? Los totales se recalcularán automáticamente.')) {
+              await BarberDB.deleteService(id);
+              await refreshWeek();
+              showToast('Registro eliminado');
+            }
+          });
+        });
+      }
+
+      function renderWeeklySummary() {
+        const stats = FinanceEngine.aggregateRecords(state.services);
+        const isPaid = state.weekMeta && state.weekMeta.status === 'paid';
+
+        document.getElementById('weekly-period-title').textContent = DateEngine.formatWeekRange(state.currentWeekKey);
+
+        const badge = document.getElementById('weekly-status-badge');
+        badge.textContent = isPaid ? 'COBRADA' : 'PENDIENTE';
+        badge.className = `badge ${isPaid ? 'badge-paid' : 'badge-pending'}`;
+
+        document.getElementById('wk-count').textContent = String(stats.serviceCount);
+        document.getElementById('wk-gross').textContent = FinanceEngine.formatUSD(stats.grossCents);
+        document.getElementById('wk-shop').textContent = FinanceEngine.formatUSD(stats.shopCents);
+        document.getElementById('wk-comm').textContent = FinanceEngine.formatUSD(stats.commissionCents);
+        document.getElementById('wk-tips').textContent = FinanceEngine.formatUSD(stats.tipCents);
+        document.getElementById('wk-personal').textContent = FinanceEngine.formatUSD(stats.personalTotalCents);
+        document.getElementById('wk-cash').textContent = FinanceEngine.formatUSD(stats.cashCents);
+        document.getElementById('wk-transfer').textContent = FinanceEngine.formatUSD(stats.transferCents);
+
+        const closeBtn = document.getElementById('btn-close-week');
+        if (isPaid) {
+          closeBtn.textContent = `Semana Cobrada el ${new Date(state.weekMeta.closedAt).toLocaleDateString('es-ES')}`;
+          closeBtn.disabled = true;
+          closeBtn.style.opacity = '0.65';
+        } else {
+          closeBtn.textContent = 'Marcar Semana como COBRADA';
+          closeBtn.disabled = false;
+          closeBtn.style.opacity = '1';
+        }
+
+        const breakdownBox = document.getElementById('weekly-daily-breakdown');
+        const grouped = new Map();
+        for (const s of state.services) {
+          if (!grouped.has(s.date)) grouped.set(s.date, []);
+          grouped.get(s.date).push(s);
+        }
+
+        const dates = Array.from(grouped.keys()).sort((a, b) => a.localeCompare(b));
+        if (dates.length === 0) {
+          breakdownBox.innerHTML = '<p class="text-muted-sm">No hay actividad registrada en esta semana.</p>';
+        } else {
+          breakdownBox.innerHTML = dates.map((d) => {
+            const dStats = FinanceEngine.aggregateRecords(grouped.get(d));
+            return `
+              <div class="breakdown-row">
+                <div>
+                  <strong style="text-transform:capitalize;">${DateEngine.formatFullDay(d)}</strong>
+                  <span class="text-muted-sm" style="display:block;">${dStats.serviceCount} servicios · Bruto ${FinanceEngine.formatUSD(dStats.grossCents)}</span>
+                </div>
+                <strong style="color:var(--green-sec);">${FinanceEngine.formatUSD(dStats.personalTotalCents)}</strong>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      async function renderHistory() {
+        const allWeeks = await BarberDB.getAllWeeks();
+        const paidWeeks = allWeeks
+          .filter((w) => w && w.status === 'paid')
+          .sort((a, b) => b.weekKey.localeCompare(a.weekKey));
+
+        const container = document.getElementById('history-list');
+
+        if (paidWeeks.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <p><strong>Aún no hay semanas cobradas</strong></p>
+              <p class="text-muted-sm">Cuando marques una semana como cobrada los domingos, aparecerá archivada aquí.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = paidWeeks.map((wk) => {
+          const snap = wk.snapshot || {
+            serviceCount: 0,
+            grossCents: 0,
+            commissionCents: 0,
+            tipCents: 0,
+            personalTotalCents: 0
+          };
+          const closedDate = wk.closedAt ? new Date(wk.closedAt).toLocaleDateString('es-ES') : '—';
+
+          return `
+            <article class="history-card" data-open-week="${wk.weekKey}">
+              <div class="history-card-top">
+                <div>
+                  <strong>${DateEngine.formatWeekRange(wk.weekKey)}</strong>
+                  <span class="text-muted-sm" style="display:block;">Cobrada: ${closedDate}</span>
+                </div>
+                <span class="badge badge-paid">COBRADA</span>
+              </div>
+              <div class="history-grid">
+                <div><span class="text-muted-sm">Servicios:</span> <strong>${snap.serviceCount}</strong></div>
+                <div><span class="text-muted-sm">Facturado:</span> <strong>${FinanceEngine.formatUSD(snap.grossCents)}</strong></div>
+                <div><span class="text-muted-sm">Comisión 40%:</span> <strong>${FinanceEngine.formatUSD(snap.commissionCents)}</strong></div>
+                <div><span class="text-muted-sm">Propinas:</span> <strong>${FinanceEngine.formatUSD(snap.tipCents)}</strong></div>
+              </div>
+              <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--ivory);display:flex;justify-content:space-between;">
+                <span style="font-size:13px;font-weight:600;">Ganancia Total Cobrada</span>
+                <strong style="color:var(--green-sec);font-size:16px;">${FinanceEngine.formatUSD(snap.personalTotalCents)}</strong>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-open-week]').forEach((card) => {
+          card.addEventListener('click', () => {
+            openHistoryDetailModal(card.getAttribute('data-open-week'));
+          });
+        });
+      }
+
+      async function openHistoryDetailModal(weekKey) {
+        const [meta, services] = await Promise.all([
+          BarberDB.getWeekMeta(weekKey),
+          BarberDB.getServicesByWeek(weekKey)
+        ]);
+
+        if (!meta) return;
+        const stats = meta.snapshot || FinanceEngine.aggregateRecords(services);
+
+        document.getElementById('modal-week-title').textContent = DateEngine.formatWeekRange(weekKey);
+        const body = document.getElementById('modal-week-body');
+
+        const realServices = services.filter((s) => s.type !== 'inactive_day');
+        body.innerHTML = `
+          <div class="card">
+            <div class="sum-row"><span>Fecha de cierre</span><strong>${meta.closedAt ? new Date(meta.closedAt).toLocaleString('es-ES') : '—'}</strong></div>
+            <div class="sum-row"><span>Servicios</span><strong>${stats.serviceCount}</strong></div>
+            <div class="sum-row"><span>Facturación Total</span><strong>${FinanceEngine.formatUSD(stats.grossCents)}</strong></div>
+            <div class="sum-row"><span>Establecimiento (60%)</span><strong class="text-gold">${FinanceEngine.formatUSD(stats.shopCents)}</strong></div>
+            <div class="sum-row"><span>Tu Comisión (40%)</span><strong>${FinanceEngine.formatUSD(stats.commissionCents)}</strong></div>
+            <div class="sum-row"><span>Propinas (100%)</span><strong>${FinanceEngine.formatUSD(stats.tipCents)}</strong></div>
+            <div class="sum-row sum-total"><span>GANANCIA PERSONAL</span><strong>${FinanceEngine.formatUSD(stats.personalTotalCents)}</strong></div>
+          </div>
+          <h4 class="section-title" style="margin-bottom:8px;">Servicios de ese periodo (${realServices.length})</h4>
+          <div class="card">
+            ${realServices.length === 0 ? '<p class="text-muted-sm">Sin detalle de servicios.</p>' : realServices.map((s) => `
+              <div class="breakdown-row">
+                <div>
+                  <strong>${escapeHTML(s.name)}</strong>
+                  <span class="text-muted-sm" style="display:block;">${s.date} · ${s.time} · ${s.paymentMethod}</span>
+                </div>
+                <div style="text-align:right;">
+                  <strong>${FinanceEngine.formatUSD((Number(s.commissionCents) || 0) + (Number(s.tipCents) || 0))}</strong>
+                  <span class="text-muted-sm" style="display:block;">Cobro: ${FinanceEngine.formatUSD(s.priceCents)}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        document.getElementById('history-modal').classList.remove('hidden');
+      }
+
+      async function checkDateLockWarning() {
+        const selectedDate = document.getElementById('srv-date').value;
+        if (!selectedDate) return;
+        const wkKey = DateEngine.getWeekKey(selectedDate);
+        const meta = await BarberDB.getWeekMeta(wkKey);
+        const warning = document.getElementById('closed-week-warning');
+        if (meta && meta.status === 'paid') {
+          warning.classList.remove('hidden');
+        } else {
+          warning.classList.add('hidden');
+        }
+      }
+
+      async function refreshWeek() {
+        state.currentWeekKey = DateEngine.getWeekKey(DateEngine.todayISO());
+        const [services, meta] = await Promise.all([
+          BarberDB.getServicesByWeek(state.currentWeekKey),
+          BarberDB.getWeekMeta(state.currentWeekKey)
+        ]);
+
+        state.services = (services || []).sort((a, b) => {
+          if (a.date !== b.date) return b.date.localeCompare(a.date);
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+
+        state.weekMeta = meta || {
+          weekKey: state.currentWeekKey,
+          status: 'pending',
+          closedAt: null
+        };
+
+        renderHome();
+        renderDailyList();
+        renderWeeklySummary();
+        await checkDateLockWarning();
+      }
+
+      function switchView(viewName) {
+        state.activeView = viewName;
+        const titles = {
+          home: 'Inicio',
+          register: 'Registrar Servicio',
+          daily: 'Registro Diario',
+          weekly: 'Resumen Semanal',
+          history: 'Historial',
+          settings: 'Configuración'
+        };
+
+        document.getElementById('header-title').textContent = titles[viewName] || 'BARBER OS';
+        document.querySelectorAll('.view').forEach((el) => el.classList.remove('active'));
+        const target = document.getElementById(`view-${viewName}`);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('.nav-item').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-nav') === viewName);
+        });
+
+        if (viewName === 'history') {
+          renderHistory();
+        } else {
+          refreshWeek();
+        }
+      }
+
+      function runMandatoryTests() {
+        const results = [];
+        const assert = (label, condition) => {
+          results.push(`${condition ? '✅ PASS' : '❌ FAIL'} — ${label}`);
+        };
+
+        const c1 = FinanceEngine.calculateServiceBreakdown(1000, 0);
+        assert('Caso 1: Corte $10 -> Com $4.00 / Local $6.00', c1.commissionCents === 400 && c1.shopCents === 600);
+
+        const c2 = FinanceEngine.calculateServiceBreakdown(1700, 0);
+        assert('Caso 2: Corte y barba $17 -> Com $6.80 / Local $10.20', c2.commissionCents === 680 && c2.shopCents === 1020);
+
+        const c3 = FinanceEngine.calculateServiceBreakdown(1000, 200);
+        assert('Caso 3: Servicio $10 + Propina $2 -> Personal $6.00', c3.personalTotalCents === 600 && c3.shopCents === 600);
+
+        const c4 = FinanceEngine.aggregateRecords([
+          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1000, 0), paymentMethod: 'Efectivo' },
+          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1000, 0), paymentMethod: 'Efectivo' },
+          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1000, 0), paymentMethod: 'Efectivo' }
+        ]);
+        assert('Caso 4: 3x Corte $10 -> Fact $30 / Com $12 / Local $18', c4.grossCents === 3000 && c4.commissionCents === 1200 && c4.shopCents === 1800);
+
+        const c5 = FinanceEngine.aggregateRecords([
+          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1000, 0), paymentMethod: 'Efectivo' },
+          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1000, 0), paymentMethod: 'Efectivo' },
+          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1700, 0), paymentMethod: 'Transferencia' }
+        ]);
+        assert('Caso 5: 2x$10 + 1x$17 -> Fact $37 / Com $14.80 / Local $22.20', c5.grossCents === 3700 && c5.commissionCents === 1480 && c5.shopCents === 2220);
+
+        const sunWeek = DateEngine.getWeekKey('2026-12-06');
+        const monWeek = DateEngine.getWeekKey('2026-12-07');
+        assert('Caso 6: Separación Dom (2026-11-30) vs Lun (2026-12-07)', sunWeek === '2026-11-30' && monWeek === '2026-12-07');
+
+        const box = document.getElementById('test-results-box');
+        box.classList.remove('hidden');
+        box.innerHTML = results.map((r) => `<div style="margin-bottom:4px;">${r}</div>`).join('');
+      }
+
+      function setupConnectivityListener() {
+        const indicator = document.getElementById('offline-indicator');
+        const updateStatus = () => {
+          if (navigator.onLine) {
+            indicator.textContent = '● En línea';
+            indicator.className = 'status-pill status-online';
+          } else {
+            indicator.textContent = '● Modo Offline';
+            indicator.className = 'status-pill status-offline';
+          }
+        };
+        window.addEventListener('online', updateStatus);
+        window.addEventListener('offline', updateStatus);
+        updateStatus();
+      }
+
+      function setupPWAForSingleFile() {
+        try {
+          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#193B3A"/><rect x="16" y="16" width="160" height="160" rx="30" fill="none" stroke="#A68B56" stroke-width="3" opacity="0.55"/><text x="96" y="106" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif" font-size="64" font-weight="800" fill="#EEF2F0" letter-spacing="-2">B</text><rect x="64" y="124" width="64" height="5" rx="2.5" fill="#A68B56"/></svg>`;
+          const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+          const appleLink = document.createElement('link');
+          appleLink.rel = 'apple-touch-icon';
+          appleLink.href = iconUrl;
+          document.head.appendChild(appleLink);
+
+          const manifestObj = {
+            name: 'BARBER OS',
+            short_name: 'BARBER OS',
+            start_url: window.location.href,
+            display: 'standalone',
+            background_color: '#EEF2F0',
+            theme_color: '#193B3A',
+            icons: [
+              { src: iconUrl, sizes: '192x192', type: 'image/svg+xml' },
+              { src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }
+            ]
+          };
+          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          const manifestUrl = URL.createObjectURL(manifestBlob);
+          const manifestLink = document.createElement('link');
+          manifestLink.rel = 'manifest';
+          manifestLink.href = manifestUrl;
+          document.head.appendChild(manifestLink);
+        } catch {
+          // Continuar sin manifest dinámico si el entorno lo restringe
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        setupPWAForSingleFile();
+        setupConnectivityListener();
+
+        const dbLabel = document.getElementById('db-status-label');
+        if (dbLabel && typeof BarberDB.initCheck === 'function') {
+          dbLabel.textContent = await BarberDB.initCheck();
+        }
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            refreshWeek();
+          }
+        });
+
+        document.querySelectorAll('[data-nav]').forEach((btn) => {
+          btn.addEventListener('click', () => switchView(btn.getAttribute('data-nav')));
+        });
+
+        const today = DateEngine.todayISO();
+        document.getElementById('srv-date').value = today;
+        document.getElementById('inactive-date').value = today;
+
+        const nameInput = document.getElementById('srv-name');
+        const priceInput = document.getElementById('srv-price');
+        const tipInput = document.getElementById('srv-tip');
+        const dateInput = document.getElementById('srv-date');
+
+        function updatePreview() {
+          const pCents = FinanceEngine.toCents(priceInput.value);
+          const tCents = FinanceEngine.toCents(tipInput.value);
+          const calc = FinanceEngine.calculateServiceBreakdown(pCents, tCents);
+          document.getElementById('prev-comm').textContent = FinanceEngine.formatUSD(calc.commissionCents);
+          document.getElementById('prev-shop').textContent = FinanceEngine.formatUSD(calc.shopCents);
+          document.getElementById('prev-personal').textContent = FinanceEngine.formatUSD(calc.personalTotalCents);
+        }
+
+        priceInput.addEventListener('input', updatePreview);
+        tipInput.addEventListener('input', updatePreview);
+        dateInput.addEventListener('change', checkDateLockWarning);
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            nameInput.value = btn.getAttribute('data-name');
+            priceInput.value = btn.getAttribute('data-price');
+            updatePreview();
+          });
+        });
+
+        document.querySelectorAll('#srv-payment-group .seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#srv-payment-group .seg-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.selectedPayment = btn.getAttribute('data-value');
+          });
+        });
+
+        document.querySelectorAll('#tip-payment-group .seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('#tip-payment-group .seg-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.selectedTipPayment = btn.getAttribute('data-value');
+          });
+        });
+
+        document.getElementById('service-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = nameInput.value.trim();
+          const priceCents = FinanceEngine.toCents(priceInput.value);
+          const tipCents = FinanceEngine.toCents(tipInput.value);
+          const dateStr = dateInput.value;
+
+          if (!name) {
+            showToast('Ingresa el nombre del servicio');
+            return;
+          }
+          if (priceCents <= 0) {
+            showToast('El precio debe ser mayor a $0.00');
+            return;
+          }
+          if (!dateStr) {
+            showToast('Selecciona una fecha válida');
+            return;
+          }
+
+          const weekKey = DateEngine.getWeekKey(dateStr);
+          const targetWeekMeta = await BarberDB.getWeekMeta(weekKey);
+          if (targetWeekMeta && targetWeekMeta.status === 'paid') {
+            showToast('No puedes añadir servicios a una semana ya cobrada');
+            return;
+          }
+
+          const calc = FinanceEngine.calculateServiceBreakdown(priceCents, tipCents);
+
+          await BarberDB.addService({
+            id: generateUniqueId(),
+            type: 'service',
+            name,
+            priceCents: calc.priceCents,
+            commissionCents: calc.commissionCents,
+            shopCents: calc.shopCents,
+            tipCents: calc.tipCents,
+            paymentMethod: state.selectedPayment,
+            tipPaymentMethod: tipCents > 0 ? state.selectedTipPayment : null,
+            date: dateStr,
+            time: DateEngine.nowTimeHHMM(),
+            weekKey,
+            createdAt: Date.now()
+          });
+
+          nameInput.value = '';
+          priceInput.value = '';
+          tipInput.value = '';
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('selected'));
+          updatePreview();
+
+          await refreshWeek();
+          showToast(`Guardado: +${FinanceEngine.formatUSD(calc.personalTotalCents)} para ti`);
+          switchView('home');
+        });
+
+        document.getElementById('btn-mark-inactive').addEventListener('click', async () => {
+          const dateStr = document.getElementById('inactive-date').value;
+          if (!dateStr) return;
+
+          const weekKey = DateEngine.getWeekKey(dateStr);
+          const targetWeekMeta = await BarberDB.getWeekMeta(weekKey);
+          if (targetWeekMeta && targetWeekMeta.status === 'paid') {
+            showToast('Esa semana ya está cerrada');
+            return;
+          }
+
+          await BarberDB.addService({
+            id: generateUniqueId(),
+            type: 'inactive_day',
+            name: 'Día sin actividad',
+            priceCents: 0,
+            commissionCents: 0,
+            shopCents: 0,
+            tipCents: 0,
+            paymentMethod: null,
+            tipPaymentMethod: null,
+            date: dateStr,
+            time: '00:00',
+            weekKey,
+            createdAt: Date.now()
+          });
+
+          await refreshWeek();
+          showToast('Día sin actividad registrado');
+        });
+
+        document.getElementById('btn-close-week').addEventListener('click', async () => {
+          if (state.weekMeta && state.weekMeta.status === 'paid') return;
+
+          const stats = FinanceEngine.aggregateRecords(state.services);
+          const confirmMsg =
+            `¿Marcar la semana (${DateEngine.formatWeekRange(state.currentWeekKey)}) como COBRADA?\n\n` +
+            `• Tu Ganancia Personal: ${FinanceEngine.formatUSD(stats.personalTotalCents)}\n` +
+            `• Parte Local (60%): ${FinanceEngine.formatUSD(stats.shopCents)}\n\n` +
+            `Una vez cobrada, pasará al historial y no podrá modificarse.`;
+
+          if (!confirm(confirmMsg)) return;
+
+          await BarberDB.saveWeekMeta({
+            weekKey: state.currentWeekKey,
+            status: 'paid',
+            closedAt: new Date().toISOString(),
+            snapshot: stats
+          });
+
+          await refreshWeek();
+          showToast('Semana cerrada y archivada en Historial');
+        });
+
+        document.getElementById('btn-copy-weekly').addEventListener('click', async () => {
+          const stats = FinanceEngine.aggregateRecords(state.services);
+          const report =
+            `*BARBER OS — RESUMEN SEMANAL*\n` +
+            `Periodo: ${DateEngine.formatWeekRange(state.currentWeekKey)}\n` +
+            `Servicios: ${stats.serviceCount}\n` +
+            `Facturación Total: ${FinanceEngine.formatUSD(stats.grossCents)}\n` +
+            `Establecimiento (60%): ${FinanceEngine.formatUSD(stats.shopCents)}\n` +
+            `Comisión Barbero (40%): ${FinanceEngine.formatUSD(stats.commissionCents)}\n` +
+            `Propinas (100%): ${FinanceEngine.formatUSD(stats.tipCents)}\n` +
+            `*Ganancia Personal: ${FinanceEngine.formatUSD(stats.personalTotalCents)}*`;
+
+          try {
+            await navigator.clipboard.writeText(report);
+            showToast('Resumen copiado al portapapeles');
+          } catch {
+            showToast('No se pudo copiar automáticamente');
+          }
+        });
+
+        document.getElementById('btn-export-json').addEventListener('click', async () => {
+          const data = await BarberDB.exportAllData();
+          const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `barber-os-respaldo-${DateEngine.todayISO()}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Respaldo JSON descargado');
+        });
+
+        document.getElementById('input-import-json').addEventListener('change', async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+
+          try {
+            const text = await file.text();
+            const parsed = JSON.parse(text);
+            await BarberDB.importBackupData(parsed);
+            await refreshWeek();
+            if (state.activeView === 'history') {
+              await renderHistory();
+            }
+            showToast('Respaldo restaurado correctamente');
+          } catch (err) {
+            alert('Error al importar: ' + err.message);
+          } finally {
+            e.target.value = '';
+          }
+        });
+
+        document.getElementById('btn-run-tests').addEventListener('click', runMandatoryTests);
+
+        const closeModal = () => document.getElementById('history-modal').classList.add('hidden');
+        document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+        document.getElementById('modal-close-backdrop').addEventListener('click', closeModal);
+
+        await refreshWeek();
+      });
+    })();
+  </script>
+</body>
+</html>
