@@ -428,32 +428,6 @@
       background-color: #FFFFFF;
     }
 
-    .segmented-control {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background-color: var(--ivory);
-      padding: 3px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .seg-btn {
-      border: none;
-      background: transparent;
-      padding: 9px 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .seg-btn.active {
-      background-color: var(--card-bg);
-      color: var(--petrol);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-    }
-
     .live-preview {
       background-color: var(--sage);
       border-radius: var(--radius-md);
@@ -608,6 +582,7 @@
 
     .summary-rows {
       border-top: 1px solid var(--ivory);
+      margin-bottom: 16px;
     }
 
     .sum-row {
@@ -624,21 +599,6 @@
       font-size: 16px;
       font-weight: 700;
       color: var(--green-sec);
-    }
-
-    .payment-split-box {
-      background-color: var(--ivory);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 14px 0;
-    }
-
-    .split-col strong {
-      font-size: 15px;
-      color: var(--petrol);
     }
 
     .weekly-actions {
@@ -954,24 +914,8 @@
             </div>
           </div>
           <div class="form-group">
-            <label>Método de pago del servicio</label>
-            <div class="segmented-control" id="srv-payment-group">
-              <button type="button" class="seg-btn active" data-value="Efectivo">Efectivo</button>
-              <button type="button" class="seg-btn" data-value="Transferencia">Transferencia</button>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="srv-tip">Propina opcional ($)</label>
-              <input type="number" id="srv-tip" step="0.01" min="0" placeholder="0.00" inputmode="decimal" />
-            </div>
-            <div class="form-group">
-              <label>Método de propina</label>
-              <div class="segmented-control" id="tip-payment-group">
-                <button type="button" class="seg-btn active" data-value="Efectivo">Efectivo</button>
-                <button type="button" class="seg-btn" data-value="Transferencia">Transf.</button>
-              </div>
-            </div>
+            <label for="srv-tip">Propina opcional ($)</label>
+            <input type="number" id="srv-tip" step="0.01" min="0" placeholder="0.00" inputmode="decimal" />
           </div>
           <div class="live-preview">
             <div class="preview-item"><span>Tu 40%</span><strong id="prev-comm">$0.00</strong></div>
@@ -1019,10 +963,6 @@
             <div class="sum-row"><span>Tu comisión (40%)</span><strong id="wk-comm">$0.00</strong></div>
             <div class="sum-row"><span>Propinas acumuladas (100%)</span><strong id="wk-tips">$0.00</strong></div>
             <div class="sum-row sum-total"><span>GANANCIA PERSONAL TOTAL</span><strong id="wk-personal">$0.00</strong></div>
-          </div>
-          <div class="payment-split-box">
-            <div class="split-col"><span class="label-xs">COBRADO EN EFECTIVO</span><strong id="wk-cash">$0.00</strong></div>
-            <div class="split-col"><span class="label-xs">COBRADO EN TRANSFERENCIA</span><strong id="wk-transfer">$0.00</strong></div>
           </div>
           <div class="weekly-actions">
             <button type="button" id="btn-close-week" class="btn btn-primary btn-block">Marcar Semana como COBRADA</button>
@@ -1095,7 +1035,7 @@
         <span>Historial</span>
       </button>
       <button type="button" class="nav-item" data-nav="settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Ajustes</span>
       </button>
     </nav>
@@ -1146,8 +1086,6 @@
             commissionCents: Math.max(0, Math.round(Number(srv.commissionCents) || 0)),
             shopCents: Math.max(0, Math.round(Number(srv.shopCents) || 0)),
             tipCents: Math.max(0, Math.round(Number(srv.tipCents) || 0)),
-            paymentMethod: srv.paymentMethod === 'Transferencia' ? 'Transferencia' : (srv.type === 'inactive_day' ? null : 'Efectivo'),
-            tipPaymentMethod: srv.tipPaymentMethod === 'Transferencia' ? 'Transferencia' : (srv.tipPaymentMethod === 'Efectivo' ? 'Efectivo' : null),
             date: srv.date,
             time: String(srv.time || '00:00'),
             weekKey: srv.weekKey,
@@ -1168,9 +1106,7 @@
               commissionCents: Math.max(0, Math.round(Number(wk.snapshot.commissionCents) || 0)),
               shopCents: Math.max(0, Math.round(Number(wk.snapshot.shopCents) || 0)),
               tipCents: Math.max(0, Math.round(Number(wk.snapshot.tipCents) || 0)),
-              personalTotalCents: Math.max(0, Math.round(Number(wk.snapshot.personalTotalCents) || 0)),
-              cashCents: Math.max(0, Math.round(Number(wk.snapshot.cashCents) || 0)),
-              transferCents: Math.max(0, Math.round(Number(wk.snapshot.transferCents) || 0))
+              personalTotalCents: Math.max(0, Math.round(Number(wk.snapshot.personalTotalCents) || 0))
             } : null
           };
         }
@@ -1632,8 +1568,6 @@
           let commissionCents = 0;
           let shopCents = 0;
           let tipCents = 0;
-          let cashCents = 0;
-          let transferCents = 0;
 
           for (const r of records) {
             if (!r || r.type === 'inactive_day') continue;
@@ -1643,20 +1577,6 @@
             commissionCents += Number(r.commissionCents) || 0;
             shopCents += Number(r.shopCents) || 0;
             tipCents += Number(r.tipCents) || 0;
-
-            if (r.paymentMethod === 'Efectivo') {
-              cashCents += Number(r.priceCents) || 0;
-            } else {
-              transferCents += Number(r.priceCents) || 0;
-            }
-
-            if ((Number(r.tipCents) || 0) > 0) {
-              if (r.tipPaymentMethod === 'Efectivo') {
-                cashCents += Number(r.tipCents) || 0;
-              } else {
-                transferCents += Number(r.tipCents) || 0;
-              }
-            }
           }
 
           return {
@@ -1665,9 +1585,7 @@
             commissionCents,
             shopCents,
             tipCents,
-            personalTotalCents: commissionCents + tipCents,
-            cashCents,
-            transferCents
+            personalTotalCents: commissionCents + tipCents
           };
         }
       };
@@ -1735,9 +1653,7 @@
         activeView: 'home',
         currentWeekKey: DateEngine.getWeekKey(DateEngine.todayISO()),
         services: [],
-        weekMeta: null,
-        selectedPayment: 'Efectivo',
-        selectedTipPayment: 'Efectivo'
+        weekMeta: null
       };
 
       function generateUniqueId() {
@@ -1836,8 +1752,8 @@
               <div class="service-row">
                 <div class="srv-main-info">
                   <strong>${escapeHTML(srv.name)}</strong>
-                  <div class="srv-meta">${srv.time} · ${srv.paymentMethod}</div>
-                  ${srv.tipCents > 0 ? `<span class="srv-tip-tag">+ Propina ${FinanceEngine.formatUSD(srv.tipCents)} (${srv.tipPaymentMethod || 'Efectivo'})</span>` : ''}
+                  <div class="srv-meta">${srv.time}</div>
+                  ${srv.tipCents > 0 ? `<span class="srv-tip-tag">+ Propina ${FinanceEngine.formatUSD(srv.tipCents)}</span>` : ''}
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;">
                   <div class="srv-amounts">
@@ -1895,8 +1811,6 @@
         document.getElementById('wk-comm').textContent = FinanceEngine.formatUSD(stats.commissionCents);
         document.getElementById('wk-tips').textContent = FinanceEngine.formatUSD(stats.tipCents);
         document.getElementById('wk-personal').textContent = FinanceEngine.formatUSD(stats.personalTotalCents);
-        document.getElementById('wk-cash').textContent = FinanceEngine.formatUSD(stats.cashCents);
-        document.getElementById('wk-transfer').textContent = FinanceEngine.formatUSD(stats.transferCents);
 
         const closeBtn = document.getElementById('btn-close-week');
         if (isPaid) {
@@ -2022,7 +1936,7 @@
               <div class="breakdown-row">
                 <div>
                   <strong>${escapeHTML(s.name)}</strong>
-                  <span class="text-muted-sm" style="display:block;">${s.date} · ${s.time} · ${s.paymentMethod}</span>
+                  <span class="text-muted-sm" style="display:block;">${s.date} · ${s.time}</span>
                 </div>
                 <div style="text-align:right;">
                   <strong>${FinanceEngine.formatUSD((Number(s.commissionCents) || 0) + (Number(s.tipCents) || 0))}</strong>
@@ -2116,16 +2030,16 @@
         assert('Caso 3: Servicio $10 + Propina $2 -> Personal $6.00', c3.personalTotalCents === 600 && c3.shopCents === 600);
 
         const c4 = FinanceEngine.aggregateRecords([
-          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1000, 0), paymentMethod: 'Efectivo' },
-          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1000, 0), paymentMethod: 'Efectivo' },
-          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1000, 0), paymentMethod: 'Efectivo' }
+          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1000, 0) },
+          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1000, 0) },
+          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1000, 0) }
         ]);
         assert('Caso 4: 3x Corte $10 -> Fact $30 / Com $12 / Local $18', c4.grossCents === 3000 && c4.commissionCents === 1200 && c4.shopCents === 1800);
 
         const c5 = FinanceEngine.aggregateRecords([
-          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1000, 0), paymentMethod: 'Efectivo' },
-          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1000, 0), paymentMethod: 'Efectivo' },
-          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1700, 0), paymentMethod: 'Transferencia' }
+          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1000, 0) },
+          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1000, 0) },
+          { type: 'service', ...FinanceEngine.calculateServiceBreakdown(1700, 0) }
         ]);
         assert('Caso 5: 2x$10 + 1x$17 -> Fact $37 / Com $14.80 / Local $22.20', c5.grossCents === 3700 && c5.commissionCents === 1480 && c5.shopCents === 2220);
 
@@ -2238,22 +2152,6 @@
           });
         });
 
-        document.querySelectorAll('#srv-payment-group .seg-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            document.querySelectorAll('#srv-payment-group .seg-btn').forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
-            state.selectedPayment = btn.getAttribute('data-value');
-          });
-        });
-
-        document.querySelectorAll('#tip-payment-group .seg-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            document.querySelectorAll('#tip-payment-group .seg-btn').forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
-            state.selectedTipPayment = btn.getAttribute('data-value');
-          });
-        });
-
         document.getElementById('service-form').addEventListener('submit', async (e) => {
           e.preventDefault();
           const name = nameInput.value.trim();
@@ -2291,8 +2189,6 @@
             commissionCents: calc.commissionCents,
             shopCents: calc.shopCents,
             tipCents: calc.tipCents,
-            paymentMethod: state.selectedPayment,
-            tipPaymentMethod: tipCents > 0 ? state.selectedTipPayment : null,
             date: dateStr,
             time: DateEngine.nowTimeHHMM(),
             weekKey,
@@ -2329,8 +2225,6 @@
             commissionCents: 0,
             shopCents: 0,
             tipCents: 0,
-            paymentMethod: null,
-            tipPaymentMethod: null,
             date: dateStr,
             time: '00:00',
             weekKey,
